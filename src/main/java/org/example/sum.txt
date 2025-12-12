@@ -1,0 +1,20 @@
+.data
+; Массив чисел, первое число - длина массива
+arr: 0 100 20 30 40 50 0
+
+.text
+LOADI R0  1
+LOADI R1, 0
+LOADI R2, 0
+LOADI R3, arr
+LOADI R4, 0
+
+loop:
+LOAD R2, R0, R1
+ADD  R4, R4, R2
+ADDI R1, R1, 1
+JGE  R1, R3, end
+JMP  loop
+
+end:
+STOP
